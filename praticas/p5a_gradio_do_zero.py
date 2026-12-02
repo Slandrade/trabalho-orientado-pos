@@ -120,13 +120,16 @@ def passo3():
             with gr.Column():
                 imagem = gr.Image(type="filepath", label="Imagem")
                 pergunta = gr.Textbox(label="Pergunta", value="O que aparece nesta imagem?")
-                botao = gr.Button("Perguntar", variant="primary")
+                with gr.Row():
+                    botao = gr.Button("Perguntar", variant="primary")
+                    limpar = gr.Button("Limpar")
             with gr.Column():
                 resposta = gr.Markdown()
                 consumo = gr.Markdown()
         # O evento liga o botão à função: entradas -> função -> saídas, na ordem
         botao.click(perguntar_sobre_imagem, inputs=[imagem, pergunta], outputs=[resposta, consumo])
         pergunta.submit(perguntar_sobre_imagem, inputs=[imagem, pergunta], outputs=[resposta, consumo])  # Enter também
+        limpar.click(lambda: (None, "", "", ""), inputs=None, outputs=[imagem, pergunta, resposta, consumo])
     demo.launch()
 
     # MELHORIA 3: um botão "Limpar" que apaga imagem, pergunta e respostas.

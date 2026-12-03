@@ -12,7 +12,10 @@ __pycache__/
 logs/
 dados/privados/
 dados/saidas/
+dados/indice/
+dados/meus_documentos/
 dados/minha_nota.jpg
+.modelos/
 .gradio/
 
 # Sistema operacional e editores

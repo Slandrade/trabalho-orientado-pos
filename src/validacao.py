@@ -22,8 +22,6 @@ def conferir(nota: NotaFiscal) -> list[str]:
         data = datetime.strptime(nota.data or "", "%d/%m/%Y")
         if data > datetime.now():
             problemas.append("data no futuro")
-        if data.weekday() >= 5:
-            problemas.append("compra em fim de semana: revisar")
     except ValueError:
         problemas.append("data ausente ou inválida")
     valores = [i.valor for i in nota.itens if i.valor is not None]
